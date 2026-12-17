@@ -43,3 +43,11 @@ tests/Liga.Api.Tests/
 - xUnit + `WebApplicationFactory<Program>`.
 - E2E marcado `[Trait("Category", "E2E")]`.
 - Comandos: `dotnet test --filter "Category!=E2E"` y `dotnet test --filter "Category=E2E"`.
+
+## Excepciones y alcance para esta tarea
+
+- Para esta tarea, los endpoints `POST /partidos` y `GET /equipos/{id}/partidos` deben implementarse directamente en `src/Liga.Api/Program.cs`.
+- Esta indicación prevalece sobre la arquitectura general que propone separar los endpoints en archivos dentro de `Endpoints/` y sobre la regla que limita `Program.cs` al arranque y registro.
+- Los datos de los partidos se almacenan en memoria, sin base de datos ni persistencia.
+- No agregar paquetes NuGet ni dependencias nuevas.
+- Limitar los cambios a los dos endpoints solicitados y sus pruebas correspondientes. No agregar funcionalidades ajenas a esta tarea.
